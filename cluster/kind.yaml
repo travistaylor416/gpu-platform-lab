@@ -1,0 +1,11 @@
+# Two workers so you can drain one. Ports open on this machine only.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      - {containerPort: 30080, hostPort: 8080, listenAddress: "127.0.0.1"}  # app
+      - {containerPort: 30300, hostPort: 3000, listenAddress: "127.0.0.1"}  # Grafana
+      - {containerPort: 30090, hostPort: 9090, listenAddress: "127.0.0.1"}  # Prometheus
+  - role: worker
+  - role: worker

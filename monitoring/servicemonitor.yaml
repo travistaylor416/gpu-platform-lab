@@ -1,0 +1,10 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: model-api
+spec:
+  namespaceSelector: {matchNames: [model-api]}
+  selector:
+    matchLabels: {app: model-api}
+  endpoints:
+    - {port: http, path: /metrics, interval: 15s}

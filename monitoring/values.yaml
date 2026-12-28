@@ -1,0 +1,21 @@
+# Settings for the kube-prometheus-stack Helm chart.
+grafana:
+  admin:
+    existingSecret: grafana-admin  # random password, created by the Makefile
+    userKey: admin-user
+    passwordKey: admin-password
+  service: {type: NodePort, nodePort: 30300}
+prometheus:
+  service: {type: NodePort, nodePort: 30090}
+  prometheusSpec:
+    retention: 2d
+    # Pick up our own ServiceMonitor and alert rules, not just the chart's.
+    serviceMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    resources:
+      requests: {cpu: 100m, memory: 400Mi}
+# kind doesn't expose these to Prometheus, so they would alert forever.
+kubeEtcd: {enabled: false}
+kubeScheduler: {enabled: false}
+kubeControllerManager: {enabled: false}
+kubeProxy: {enabled: false}

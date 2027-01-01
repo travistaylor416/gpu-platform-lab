@@ -1,5 +1,6 @@
 # Incident: worker node failure
 
+**Phase:** 1 (local)  
 **Type:** planned drill  
 **Date:** January 1, 2027  
 **Detected by:** hand, watching `kubectl get nodes`  

@@ -1,5 +1,6 @@
 # Incident: bad release caught before it reached users
 
+**Phase:** 1 (local)  
 **Type:** planned drill  
 **Date:** December 27, 2026  
 **Detected by:** `ModelApiCrashLooping` alert  

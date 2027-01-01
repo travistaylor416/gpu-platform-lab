@@ -29,6 +29,7 @@ The app and its monitoring run on a laptop in a 3-node kind cluster on WSL2.
 | 1. Bad release | [Done](incidents/2026-12-27-bad-release.md) |
 | 2. Error spike | Planned |
 | 3. Node maintenance | Planned |
+| 4. Node failure | [Done](incidents/2027-01-01-node-failure.md) |
 
 ## Lessons
 

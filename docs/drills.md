@@ -52,3 +52,34 @@ Recover:
     kubectl uncordon gpu-lab-worker
 
 Slurm has the same drain and resume idea, which you'll use in Phase 3.
+
+## 4. Node failure
+
+Drill 3 is a planned move. This one is a node dying with no warning.
+
+Find the node running Prometheus, so you can stop the other worker:
+
+    kubectl get pods -A -o wide | grep -Ei 'prometheus|grafana'
+
+Start a test app, and check that it has pods on both workers:
+
+    kubectl create deployment web --image=nginx --replicas=6
+    kubectl get pods -o wide
+
+Break it:
+
+    docker stop gpu-lab-worker2
+
+Expect `NotReady` in under a minute, then about 5 minutes before the pods are
+replaced. Work out what causes each wait.
+
+Save the times before you restart the node:
+
+    docker inspect -f '{{.State.FinishedAt}}' gpu-lab-worker2
+    kubectl describe node gpu-lab-worker2 | grep -A8 Conditions
+    kubectl get pods -o custom-columns=NAME:.metadata.name,NODE:.spec.nodeName,CREATED:.metadata.creationTimestamp
+
+Recover and clean up:
+
+    docker start gpu-lab-worker2
+    kubectl delete deployment web

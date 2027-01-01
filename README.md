@@ -55,4 +55,5 @@ make down     # delete it all
 - [Phase 1 results](docs/phase-1.md)
 - [Incident drills](docs/drills.md)
 - [Incident: bad release caught before it reached users](docs/incidents/2026-12-27-bad-release.md)
+- [Incident: worker node failure, recovery cut from 5:50 to 1:18](docs/incidents/2027-01-01-node-failure.md)
 - [Cost report](docs/cost-report.md)

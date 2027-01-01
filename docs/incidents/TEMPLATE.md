@@ -1,6 +1,7 @@
 # Incident: <short title>
 
 - **Date:**
+- **Phase:**
 - **Type:** planned drill / real failure
 - **Detected by:** <alert, dashboard, or by hand>
 - **Time to detect / recover:**

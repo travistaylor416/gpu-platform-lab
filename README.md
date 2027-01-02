@@ -56,4 +56,5 @@ make down     # delete it all
 - [Incident drills](docs/drills.md)
 - [Incident: bad release caught before it reached users](docs/incidents/2026-12-27-bad-release.md)
 - [Incident: worker node failure, recovery cut from 5:50 to 1:18](docs/incidents/2027-01-01-node-failure.md)
+- [Incident: error spike that health checks missed](docs/incidents/2027-01-02-error-spike.md)
 - [Cost report](docs/cost-report.md)
